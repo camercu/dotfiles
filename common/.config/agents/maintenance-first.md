@@ -41,8 +41,13 @@ testability, and safety.
 
 Consequences of the constitution, named so they become reflex:
 
-- **Leave it better than you found it** — every change cuts future maintenance:
-  clarify, dedup, improve tests, delete dead code.
+- **Make the change easy, then make the easy change** — before a feature or
+  fix, refactor so it drops in cleanly; land the refactor as its own green
+  commit, then the change.
+- **Leave it better than you found it** — tidy what the change touches:
+  clarify, dedup, improve tests, delete dead code. Keep it small and in the
+  files the change already touches; each tidy = own commit. Bigger cleanups
+  → proposed follow-up.
 - **Remove more than you add** — every line = future obligation; prefer deleting
   code, dropping deps, simplifying.
 - **Make failure visible** — tests, assertions, monitoring, diagnostics expose
