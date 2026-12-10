@@ -35,7 +35,7 @@ upgrade: check-config
 	@git ls-remote --heads https://github.com/NixOS/nixpkgs "nixos-$(RELEASE)" 2>/dev/null | grep -q . \
 		|| { printf '%s\n' "[x] release $(RELEASE) is not cut yet (no nixos-$(RELEASE) branch). Run 'make check-release'." >&2; exit 1; }
 	@printf '%s\n' "[*] bumping nixpkgs/nixpkgsDarwin/nix-darwin/home-manager to release $(RELEASE)"
-	REL='$(RELEASE)' perl -pi -e 's{(nixos/nixpkgs/nixos-)\d+\.\d+}{$$1$$ENV{REL}}g; s{(NixOS/nixpkgs/nixpkgs-)\d+\.\d+(-darwin)}{$$1$$ENV{REL}$$2}g; s{(home-manager/release-)\d+\.\d+}{$$1$$ENV{REL}}g; s{(nix-darwin/nix-darwin-)\d+\.\d+}{$$1$$ENV{REL}}g;' "$(DOTFILE_DIR)/flake.nix"
+	REL='$(RELEASE)' perl -pi -e 's{(nixos/nixpkgs/nixos-)\d+\.\d+}{$$1$$ENV{REL}}g; s{(NixOS/nixpkgs/nixpkgs-)\d+\.\d+}{$$1$$ENV{REL}$$2}g; s{(home-manager/release-)\d+\.\d+}{$$1$$ENV{REL}}g; s{(nix-darwin/nix-darwin-)\d+\.\d+}{$$1$$ENV{REL}}g;' "$(DOTFILE_DIR)/flake.nix"
 	$(MAKE) update
 
 # Shared by check-release / check-release-ready. NixOS releases twice a year
@@ -48,7 +48,6 @@ RELEASE_NEXT_SH = cur=$$(grep -oE 'nixos-[0-9]+\.[0-9]+' "$(DOTFILE_DIR)/flake.n
 	if [ "$$mm" = "05" ]; then next="$$yy.11"; else next="$$((yy + 1)).05"; fi
 # repo:branch specs that must all exist before $next is usable:
 RELEASE_BRANCH_SPECS = "NixOS/nixpkgs:nixos-$$next" \
-	"NixOS/nixpkgs:nixpkgs-$$next-darwin" \
 	"nix-community/home-manager:release-$$next" \
 	"nix-darwin/nix-darwin:nix-darwin-$$next"
 
